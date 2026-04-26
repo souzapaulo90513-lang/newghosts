@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Ghosts | Exclusive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Montserrat:wght@100;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --card-gray: #0a0a0a;
+            --dark-btn: #151515;
+            --white-pure: #ffffff;
+            --radius: 30px;
+        }
+
+        /* BLOQUEIO TOTAL DE CÓPIA, SELEÇÃO E BRILHO AZUL NO CLIQUE */
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent; /* TIRA O AZUL DO CLIQUE */
+            outline: none;
+        }
+
+        body {
+            background: #000;
+            color: #eee;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        #rain-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .rain-item {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear infinite;
+            opacity: 0.2;
+        }
+
+        @keyframes fall { to { transform: translateY(110vh); } }
+
+        .premium-title {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 12px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 10;
+            background: var(--card-gray);
+            padding: 50px 20px;
+            border-radius: var(--radius);
+            border: 1px solid #1a1a1a;
+        }
+
+        /* ALERTA PERSONALIZADO */
+        #custom-alert {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .alert-box {
+            background: #111;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            text-align: center;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .back-btn {
+            background: var(--white-pure);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+            border-radius: var(--radius);
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        .btn-dark {
+            background: var(--dark-btn);
+            color: #fff;
+            border: 1px solid #222;
+            padding: 20px;
+            margin: 10px 0;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            text-transform: uppercase;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .btn-dark:active { background: #1a1a1a; } /* Feedback visual leve sem ser azul */
+
+        .btn-dark.selected { background: #fff; color: #000; border-color: #fff; }
+
+        .btn-finish {
+            background: var(--white-pure);
+            color: #000;
+            border: none;
+            padding: 18px;
+            font-weight: 900;
+            width: 100%;
+            margin-top: 20px;
+            border-radius: var(--radius);
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .hidden { display: none !important; }
+
+        input {
+            width: 100%;
+            padding: 18px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #222;
+            color: white;
+            border-radius: var(--radius);
+            box-sizing: border-box;
+            text-align: center;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #111;
+            border-top: 3px solid #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .grid-notes {
+            display: grid;
+            grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div id="rain-container"></div>
+
+<div id="custom-alert">
+    <div class="alert-box">
+        <div id="alert-text" style="color:#fff; margin-bottom:20px; font-weight:700"></div>
+        <button class="back-btn" onclick="closeAlert()" style="margin-bottom:0">OK</button>
+    </div>
+</div>
+
+<div id="home" class="container">
+    <div class="premium-title">NEW GHOSTS</div>
+    <button class="btn-finish" onclick="showSection('options')">Inicia Compras</button>
+</div>
+
+<div id="options" class="container hidden">
+    <button class="back-btn" onclick="showSection('home')">← Voltar</button>
+    <button class="btn-dark" onclick="startFlow('NF')">NF</button>
+    <button class="btn-dark" onclick="startFlow('CC')">CC</button>
+</div>
+
+<div id="section-NF" class="container hidden">
+    <button class="back-btn" onclick="showSection('options')">← Voltar</button>
+    
+    <div id="nf-step-1">
+        <input type="number" id="qtd-nf" placeholder="VALOR DESEJADO (MÍN. 500)" oninput="updateLivePrice()">
+        <p id="live-price" style="font-size: 12px; color: #666;">Valor NF: R$ 0,00</p>
+        <button class="btn-finish" onclick="goStep2()">Próximo</button>
+    </div>
+
+    <div id="nf-step-notes" class="hidden">
+        <p style="font-size: 10px; color: #555;">NOTAS ESPECÍFICAS</p>
+        <div class="grid-notes">
+            <button class="btn-dark note-btn" onclick="toggleNote(this, '10')">R$ 10</button>
+            <button class="btn-dark note-btn" onclick="toggleNote(this, '20')">R$ 20</button>
+            <button class="btn-dark note-btn" onclick="toggleNote(this, '50')">R$ 50</button>
+            <button class="btn-dark note-btn" onclick="toggleNote(this, '100')">R$ 100</button>
+        </div>
+        <button class="btn-finish" onclick="goStep3()">Próximo</button>
+    </div>
+
+    <div id="nf-step-addr" class="hidden">
+        <input type="text" id="nome-nf" placeholder="NOME COMPLETO">
+        <input type="text" id="cep-nf" placeholder="CEP">
+        <input type="text" id="end-nf" placeholder="ENDEREÇO COMPLETO">
+        <p style="font-size: 10px; color: #555; margin-top: 15px;">MÉTODO DE ENVIO</p>
+        <button class="btn-dark shipping-btn" onclick="setShipping(15, this)">CORREIOS</button>
+        <button class="btn-dark shipping-btn" onclick="setShipping(30, this)">SEDEX</button>
+        
+        <button id="calc-trigger" class="btn-finish hidden" onclick="startCalc()">CALCULAR PREÇO DA ENTREGA</button>
+    </div>
+
+    <div id="freight-loader" class="hidden">
+        <div class="spinner"></div>
+        <p style="font-size: 9px; letter-spacing: 2px;">BUSCANDO MELHOR ROTA...</p>
+    </div>
+
+    <div id="nf-final" class="hidden">
+        <p id="resumo-total" style="font-size:1.5rem; color:#fff; margin:20px 0"></p>
+        <button class="btn-finish" onclick="finalizar('NF')">Finalizar Compra</button>
+    </div>
+</div>
+
+<div id="section-CC" class="container hidden">
+    <button class="back-btn" onclick="showSection('options')">← Voltar</button>
+    <div id="cc-list" style="max-height: 350px; overflow-y: auto;"></div>
+    <div id="cc-step-final" class="hidden">
+        <input type="text" id="nome-cc" placeholder="SEU NOME">
+        <h3 id="tot-cc" style="font-size:1.5rem; color:#fff; margin:20px 0"></h3>
+        <button class="btn-finish" onclick="finalizar('CC')">Finalizar Compra</button>
+    </div>
+</div>
+
+<script>
+    const NUM = "5564992050498";
+    let pBase = 0; let vFrete = 0; let notasSel = []; let selCC = []; let currentRain = '';
+
+    function myAlert(msg) {
+        document.getElementById('alert-text').innerText = msg;
+        document.getElementById('custom-alert').style.display = 'flex';
+    }
+    function closeAlert() { document.getElementById('custom-alert').style.display = 'none'; }
+    
+    function showSection(id) {
+        document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+    
+    function startFlow(t) {
+        showSection('section-'+t);
+        currentRain = (t === 'NF' ? '💵' : '💳');
+        if(t==='CC') renderCC();
+    }
+
+    function updateLivePrice() {
+        const q = document.getElementById('qtd-nf').value;
+        if(q >= 500) document.getElementById('live-price').innerText = `Valor NF: R$ ${((q/500)*58).toFixed(2)}`;
+    }
+
+    function goStep2() {
+        const q = document.getElementById('qtd-nf').value;
+        if(q < 500) { myAlert("MÍNIMO R$ 500"); return; }
+        pBase = (q/500)*58;
+        document.getElementById('nf-step-1').classList.add('hidden');
+        document.getElementById('nf-step-notes').classList.remove('hidden');
+    }
+
+    function toggleNote(btn, valor) {
+        btn.classList.toggle('selected');
+        if(notasSel.includes(valor)) notasSel = notasSel.filter(n => n !== valor);
+        else notasSel.push(valor);
+    }
+
+    function goStep3() {
+        document.getElementById('nf-step-notes').classList.add('hidden');
+        document.getElementById('nf-step-addr').classList.remove('hidden');
+    }
+
+    function setShipping(valor, btn) {
+        document.querySelectorAll('.shipping-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        vFrete = valor;
+        document.getElementById('calc-trigger').classList.remove('hidden');
+    }
+
+    function startCalc() {
+        if(document.getElementById('nome-nf').value === "") { myAlert("PREENCHA OS DADOS PRIMEIRO"); return; }
+        document.getElementById('nf-step-addr').classList.add('hidden');
+        document.getElementById('freight-loader').classList.remove('hidden');
+        
+        setTimeout(() => {
+            document.getElementById('freight-loader').classList.add('hidden');
+            document.getElementById('nf-final').classList.remove('hidden');
+            document.getElementById('resumo-total').innerText = `TOTAL: R$ ${(pBase + vFrete).toFixed(2)}`;
+        }, 6000);
+    }
+
+    function renderCC() {
+        const list = document.getElementById('cc-list'); list.innerHTML = '';
+        for(let i=1; i<=10; i++) {
+            let limit = 1000 + (i * 500); let price = 20 + (i * 10);
+            list.innerHTML += `<button class="btn-dark" onclick="addCC('${limit}','${price}', this)">LIMIT R$ ${limit} — R$ ${price}</button>`;
+        }
+    }
+
+    function addCC(l, p, btn) {
+        btn.classList.toggle('selected');
+        selCC.push({limit: l, price: parseFloat(p)});
+        document.getElementById('tot-cc').innerText = `TOTAL: R$ ${selCC.reduce((a,b)=>a+b.price,0).toFixed(2)}`;
+        document.getElementById('cc-step-final').classList.remove('hidden');
+    }
+
+    function finalizar(t) {
+        let m = "";
+        if(t === 'NF') {
+            m = `⚡ *PEDIDO: NEW GHOSTS (NF)* ⚡\n\n👤 *CLIENTE:* ${document.getElementById('nome-nf').value}\n💰 *VALOR:* R$ ${document.getElementById('qtd-nf').value}\n💵 *NOTAS:* ${notasSel.join(', ')}\n\n📍 *ENDEREÇO:* ${document.getElementById('end-nf').value}\n📮 *CEP:* ${document.getElementById('cep-nf').value}\n\n💵 *TOTAL:* R$ ${(pBase+vFrete).toFixed(2)}`;
+        } else {
+            m = `⚡ *PEDIDO: NEW GHOSTS (CC)* ⚡\n\n👤 *CLIENTE:* ${document.getElementById('nome-cc').value}\n💳 *ITENS:* ${selCC.map(x=>'Limit '+x.limit).join(', ')}\n\n💵 *TOTAL:* R$ ${selCC.reduce((a,b)=>a+b.price,0).toFixed(2)}`;
+        }
+        window.open(`https://wa.me/${NUM}?text=${encodeURIComponent(m)}`);
+    }
+
+    setInterval(() => {
+        if(!currentRain) return;
+        const el = document.createElement('div');
+        el.className = 'rain-item'; el.innerText = currentRain;
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        el.style.top = "-50px";
+        document.getElementById('rain-container').appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+    }, 400);
+</script>
+</body>
+</html>
